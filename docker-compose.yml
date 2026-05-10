@@ -1,0 +1,72 @@
+services:
+
+  # ── Backend ────────────────────────────────────────────────────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: stream_backend
+    ports:
+      - "8001:8000"
+    env_file:
+      - path: ./backend/.env    # requiere GOOGLE_CLOUD_PROJECT (ver .env.example)
+        required: false         # compose no falla si no existe; el container sí si falta la var
+    environment:
+      GOOGLE_APPLICATION_CREDENTIALS: /tmp/gcp_adc.json
+      CORS_ORIGINS: "http://localhost:3000"
+    volumes:
+      - ${APPDATA}/gcloud/application_default_credentials.json:/tmp/gcp_adc.json:ro
+    restart: unless-stopped
+    networks:
+      - stream_net
+    healthcheck:
+      test: ["CMD", "python", "-c",
+             "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=5)"]
+      interval: 20s
+      timeout: 8s
+      retries: 3
+      start_period: 20s
+
+  # ── Frontend ───────────────────────────────────────────────────────────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        # Los NEXT_PUBLIC_* se hornean en build-time; solo se sobreescriben
+        # los que difieren del default del Dockerfile para el entorno Docker.
+        NEXT_PUBLIC_API_BASE_URL: "http://localhost:8001"
+    container_name: stream_frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - stream_net
+
+  # ── Worker de ingesta ─────────────────────────────────────────────────────
+  # No se levanta con `docker compose up` por defecto.
+  # Uso:  docker compose --profile worker run --rm worker
+  worker:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: stream_worker
+    env_file:
+      - path: ./backend/.env
+        required: false
+    environment:
+      GOOGLE_APPLICATION_CREDENTIALS: /tmp/gcp_adc.json
+    volumes:
+      - ${APPDATA}/gcloud/application_default_credentials.json:/tmp/gcp_adc.json:ro
+    networks:
+      - stream_net
+    profiles:
+      - worker
+    command: ["python", "-m", "workers.ingestion"]
+
+networks:
+  stream_net:
+    driver: bridge

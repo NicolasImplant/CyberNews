@@ -1,0 +1,37 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git init *)",
+      "Bash(git checkout *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(npx create-next-app@latest *)",
+      "Bash(npm install *)",
+      "Bash(npx tsc *)",
+      "Bash(docker build *)",
+      "Bash(docker --version)",
+      "Bash(docker info *)",
+      "Bash(mkdir C:\\\\Users\\\\nicol\\\\Documents\\\\Projects\\\\cyberpunk_gui\\\\backend)",
+      "Bash(python -m venv .venv)",
+      "Bash(C:\\\\Users\\\\nicol\\\\Documents\\\\Projects\\\\cyberpunk_gui\\\\backend\\\\.venv\\\\Scripts\\\\python.exe --version)",
+      "Read(//c/Users/nicol/Documents/Projects/cyberpunk_gui/**)",
+      "Bash(/c/Users/nicol/Documents/Projects/cyberpunk_gui/backend/.venv/Scripts/python.exe --version)",
+      "Bash(code C:UsersnicolDocumentsProjectscyberpunk_gui *)",
+      "Bash(npm run *)",
+      "Bash(curl -s http://localhost:3000)",
+      "Bash(curl -s \"http://localhost:3000/api/events?limit=3\")",
+      "Bash(pkill -f \"next dev\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3000)",
+      "Bash(curl -s \"http://localhost:3000/api/events?limit=20&offset=0\")",
+      "Bash(python3 -c \"import json,sys; d=json.load\\(sys.stdin\\); print\\(f'{len\\(d\\)} eventos, priorities: {sorted\\(set\\(e[\\\\\"priority\\\\\"] for e in d\\)\\)}, años: {d[-1][\\\\\"year\\\\\"]}–{d[0][\\\\\"year\\\\\"]}'\\)\")",
+      "Bash(node -e \"const d=require\\('fs'\\).readFileSync\\('/dev/stdin','utf8'\\); const j=JSON.parse\\(d\\); console.log\\(j.length+' eventos, priorities: '+[...new Set\\(j.map\\(e=>e.priority\\)\\)]+', rango: '+j[j.length-1].year+'–'+j[0].year\\)\")",
+      "Bash(node -e \"let d=''; process.stdin.on\\('data',c=>d+=c\\); process.stdin.on\\('end',\\(\\)=>{const j=JSON.parse\\(d\\); console.log\\(j.length+' eventos | priorities: '+[...new Set\\(j.map\\(e=>e.priority\\)\\)]+' | rango años: '+j[j.length-1].year+'–'+j[0].year\\);}\\)\")",
+      "Bash(git rm *)",
+      "PowerShell(docker compose *)",
+      "PowerShell(\\(Get-Content \"C:\\\\Users\\\\nicol\\\\Documents\\\\Projects\\\\cyberpunk_gui\\\\gemini-code-1778392800323.json\" | ConvertFrom-Json\\).Count)",
+      "Bash(Remove-Item -Recurse -Force \"C:\\\\Users\\\\nicol\\\\Documents\\\\Projects\\\\cyberpunk_gui\\\\frontend\\\\.git\")",
+      "Bash(Remove-Item -Recurse -Force \"C:\\\\Users\\\\nicol\\\\Documents\\\\Projects\\\\cyberpunk_gui\\\\backend\\\\.git\")",
+      "Bash(git check-ignore *)"
+    ]
+  }
+}

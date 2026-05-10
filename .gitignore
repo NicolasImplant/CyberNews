@@ -1,0 +1,23 @@
+# ── Datos auxiliares / scripts temporales ─────────────────────────────────
+gemini-code-*.json
+backend/validate_json.py
+
+# ── Entornos ───────────────────────────────────────────────────────────────
+backend/.venv/
+frontend/node_modules/
+
+# ── Build ──────────────────────────────────────────────────────────────────
+frontend/.next/
+frontend/.next/
+backend/dist/
+
+# ── Env ────────────────────────────────────────────────────────────────────
+**/.env
+**/.env.local
+**/.env*.local
+
+# ── OS / IDE ───────────────────────────────────────────────────────────────
+.DS_Store
+**/__pycache__/
+**/*.pyc
+*.tsbuildinfo

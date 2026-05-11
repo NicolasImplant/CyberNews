@@ -4,8 +4,10 @@ import { useEffect, useRef } from "react";
 import { Trap } from "@/lib/api";
 import { config } from "@/lib/config";
 
-// Distancia en px sobre la que se hace fade-in al cruzar el borde derecho
 const FADE_IN_PX = 80;
+
+const GLOW_YEAR = "0 0 2px #fff, 0 0 8px #fff, 0 0 20px rgba(255,255,255,0.85), 0 0 45px rgba(255,255,255,0.45)";
+const GLOW_TEXT = "0 0 2px #fff, 0 0 8px #fff, 0 0 18px rgba(255,255,255,0.75), 0 0 40px rgba(255,255,255,0.35)";
 
 interface Props {
   trap: Trap;
@@ -80,7 +82,6 @@ export function TrapRenderer({ trap, portY, screenWidth, onComplete }: Props) {
         position: "absolute",
         top: portY,
         left: 0,
-        // Empieza off-screen y opacidad 0 — el RAF toma el control desde el primer tick
         transform: `translateX(${screenWidth + config.display.trapEntryOffsetPx}px)`,
         opacity: 0,
         whiteSpace: "nowrap",
@@ -95,20 +96,26 @@ export function TrapRenderer({ trap, portY, screenWidth, onComplete }: Props) {
     >
       <span
         style={{
-          color: trap.accent_color,
+          color: "#ffffff",
           fontWeight: trap.weight === "bold" ? 700 : 400,
-          // Glow sutil usando el propio accent_color del trap al 55% de opacidad
-          textShadow: `0 0 10px ${trap.accent_color}8c`,
+          textShadow: GLOW_YEAR,
         }}
       >
-        {trap.label}
+        {trap.year}
       </span>
-      <span style={{ color: "#383838" }}>{labelSeparator}</span>
       <span
         style={{
-          marginLeft: labelSpacingPx,
-          color: "#c8c8c8",
+          color: "rgba(255,255,255,0.55)",
+          marginRight: labelSpacingPx,
+        }}
+      >
+        {labelSeparator}
+      </span>
+      <span
+        style={{
+          color: "#ffffff",
           letterSpacing: "0.03em",
+          textShadow: GLOW_TEXT,
         }}
       >
         {trap.content}

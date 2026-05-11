@@ -15,34 +15,13 @@ interface ActiveTrap {
   instanceKey: number;
 }
 
-// Scanlines: líneas horizontales muy sutiles, patrón de 4px
-const SCANLINES: React.CSSProperties = {
-  position: "absolute",
-  inset: 0,
-  backgroundImage:
-    "repeating-linear-gradient(to bottom, transparent 0, transparent 3px, rgba(0,0,0,0.07) 3px, rgba(0,0,0,0.07) 4px)",
-  pointerEvents: "none",
-  zIndex: 10,
-};
-
-// Vignette: oscurece los bordes para dar profundidad
-const VIGNETTE: React.CSSProperties = {
-  position: "absolute",
-  inset: 0,
-  background:
-    "radial-gradient(ellipse at 50% 50%, transparent 48%, rgba(0,0,0,0.72) 100%)",
-  pointerEvents: "none",
-  zIndex: 11,
-};
-
-// Cursor de inicialización — solo visible hasta el primer trap en pantalla
 const INIT_CURSOR: React.CSSProperties = {
   position: "absolute",
   bottom: 24,
   right: 28,
   fontFamily: "var(--font-mono), monospace",
   fontSize: 11,
-  color: "#1c1c1c",
+  color: "rgba(255,255,255,0.2)",
   letterSpacing: "0.18em",
   textTransform: "uppercase",
   animation: "blink 1.1s step-end infinite",
@@ -112,10 +91,6 @@ export function StreamCanvas() {
           onComplete={() => handleComplete(portId, instanceKey)}
         />
       ))}
-
-      {/* Capas atmosféricas — encima de los traps, no bloquean eventos */}
-      <div aria-hidden style={SCANLINES} />
-      <div aria-hidden style={VIGNETTE} />
 
       {/* Cursor de inicialización: solo durante la carga inicial */}
       {isLoading && activeTraps.length === 0 && (

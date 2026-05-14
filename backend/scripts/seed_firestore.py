@@ -124,7 +124,7 @@ def seed(
 def main() -> None:
     parser = argparse.ArgumentParser(description="Seed Firestore with events from a JSON file.")
     parser.add_argument("--file", type=Path, default=DEFAULT_JSON, help="Path to the JSON source file")
-    parser.add_argument("--collection", type=str, default=None, help="Firestore collection name (default: from settings)")
+    parser.add_argument("--collection", type=str, default="events", help="Firestore collection name (default: events)")
     parser.add_argument("--project", type=str, default=None, help="Google Cloud project ID (default: from settings)")
     parser.add_argument("--dry-run", action="store_true", help="Validate and print what would be written, without touching Firestore")
     parser.add_argument("--reset", action="store_true", help="Before seeding, mark all existing docs as 'pending'")

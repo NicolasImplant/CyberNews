@@ -4,20 +4,33 @@ backend/validate_json.py
 
 # ── Entornos ───────────────────────────────────────────────────────────────
 backend/.venv/
+backend/venv/
 frontend/node_modules/
 
 # ── Build ──────────────────────────────────────────────────────────────────
 frontend/.next/
-frontend/.next/
+frontend/out/
 backend/dist/
+backend/*.egg-info/
 
 # ── Env ────────────────────────────────────────────────────────────────────
 **/.env
 **/.env.local
 **/.env*.local
 
+# ── Claude Code ────────────────────────────────────────────────────────────
+**/.claude/
+
 # ── OS / IDE ───────────────────────────────────────────────────────────────
 .DS_Store
+Thumbs.db
 **/__pycache__/
 **/*.pyc
+**/*.pyo
 *.tsbuildinfo
+
+# ── Testing / coverage ─────────────────────────────────────────────────────
+**/.pytest_cache/
+**/coverage/
+**/.coverage
+**/*.log

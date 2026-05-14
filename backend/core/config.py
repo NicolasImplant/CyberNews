@@ -18,6 +18,7 @@ class Settings(BaseSettings):
     NEWS_API_KEY: str = ""
     NEWS_FETCH_INTERVAL_HOURS: int = 6
     NEWS_BATCH_SIZE: int = 50
+    NEWS_API_LANG: str = "en"
 
     @property
     def cors_origin_list(self) -> list[str]:
